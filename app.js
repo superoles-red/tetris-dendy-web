@@ -1,6 +1,6 @@
 import { Engine } from './engine.js';
 import { Compositor } from './compositor.js';
-import { readScene, createSoloStart, enteringInitials, gameOverReady, endGameWait } from './cartridge.js';
+import { readScene, createSoloStart, reseedGame, enteringInitials, gameOverReady, endGameWait } from './cartridge.js';
 import { SHUFFLE, TRACKS } from './cartridge-audio.js';
 import { bindControls } from './controls.js';
 import { bindInstall } from './install.js';
@@ -196,6 +196,8 @@ function restart() {
   if (!runStart) return;
   releaseAll();
   engine.restoreStart(runStart);
+  // Restoring the start snapshot also restores its piece generator seed.
+  reseedGame(engine.nes);
   seedRanking(engine.nes, records);
   enterRun();
 }

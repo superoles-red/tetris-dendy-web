@@ -96,6 +96,31 @@ export function createSoloStart({ level = 0, handicap = 0, music = 1 } = {}) {
   };
 }
 
+// The cartridge copies its shared 16-bit generator seed into both players'
+// generators when a game starts. A restored start snapshot would otherwise
+// deal the same pieces again, so replace every copy before the cartridge
+// resumes. The snapshot is taken while initialization is still running, so
+// the shared seed matters as much as the player generators it was copied to.
+const RNG_SEED = 0x0034;
+const SAVED_RNG_SEED = 0x005a;
+const PLAYER_RNG_SEEDS = [0x005c, 0x005e];
+
+export function reseedGame(nes, random = Math.random) {
+  let seed = 0;
+  while (seed === 0) seed = Math.floor(random() * 0x10000);
+  const low = seed & 0xff;
+  const high = seed >>> 8;
+  const ram = nes.cpu.mem;
+  ram[RNG_SEED] = low;
+  ram[RNG_SEED + 1] = high;
+  ram[SAVED_RNG_SEED] = low;
+  ram[SAVED_RNG_SEED + 1] = high;
+  for (const address of PLAYER_RNG_SEEDS) {
+    ram[address] = low;
+    ram[address + 1] = high;
+  }
+}
+
 // Both supplied editions have the same 6502 instructions and RAM layout.
 // The localized ROM changes the tile data those instructions copy to the PPU.
 // Rebuild the native screen templates so a language switch can translate

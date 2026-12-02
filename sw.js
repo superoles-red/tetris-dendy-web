@@ -1,8 +1,8 @@
 // Run python3 tools/refresh-offline.py after modifying the game.
 // BEGIN GENERATED OFFLINE BUNDLE
-const BUILD = '053e30d2700327c6e55d';
+const BUILD = '288132152531d03e63b4';
 const FILES = [
-  ["app.js", "sha256-0sqjWrTMYtDnH2lS3OXSLpoU9qgWRHx1oaLO/Cnm54s="],
+  ["app.js", "sha256-yHPYffRLYH7NdP8krd/64wz52J4NkkEM1ORdwxH4JEU="],
   ["assets/arrow.png", "sha256-Xkt8bTzGyHK5hj+6p2X7RirhFsHgQqMSyP3W3DyHzBc="],
   ["assets/block.png", "sha256-bHHsaBDkKFKloGbXN9wtirolvFKFXAZTjCPYZu1GSO8="],
   ["assets/frame.png", "sha256-gG5M38iSOY1Ad2HuBi6nKUM4l7yWPpVfz+c/9nAzhiA="],
@@ -22,7 +22,7 @@ const FILES = [
   ["assets/well.png", "sha256-J4sDuw/Zrpe1+fgRJYiR7BzCmgj7L+V++oP0f1ZTNFA="],
   ["audio-output.js", "sha256-6InF/O0z1Tz8QZSYtWlElH31ZQXY1Q67/qX4SQJ9BZg="],
   ["cartridge-audio.js", "sha256-TsbLnLh13IkLLZhEQEWs+yxi8P15h5kpJ8JZkM2Ps2A="],
-  ["cartridge.js", "sha256-s/a7fSRw/gCPGGdIDpTDtHCm5K7R7Ce9BCoc0Cjbqgo="],
+  ["cartridge.js", "sha256-bVx+vwoOfydWmp2i5wT5BUPztqFCVd8c2EvUWytsmOE="],
   ["compositor.js", "sha256-ub9QhlErYbvYgLGjbueuJGLBqJVnhTwND+Ov6EDjg6U="],
   ["controls.css", "sha256-tTanyvsxk2tnjAltqTMmSLWfozVGMgLaBswijbOXvTA="],
   ["controls.js", "sha256-9JARulls1JJ5FnOjHDTqMeFzIhIvhRRnLY0+Z//SuZ0="],
